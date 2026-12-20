@@ -1,4 +1,4 @@
-<h1 align="center">Clean README</h1>
+<h1 align="center">readme-craft</h1>
 
 <p align="center">
   <b>Turn text-heavy READMEs into visual-first, scannable GitHub landing pages.</b><br>
@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <sub><b>Real GitHub refactor</b> — <a href="https://github.com/gy5563/web-triptych"><code>gy5563/web-triptych</code></a> before (<code>8c42988</code>) and after (<code>5830bf1</code>) applying <code>clean-readme</code>.<br>No synthetic logo, real demo GIF in the hero, captioned 2×2 showcase grid, and collapsible architecture details.</sub>
+  <sub><b>Real GitHub refactor</b> — <a href="https://github.com/gy5563/web-triptych"><code>gy5563/web-triptych</code></a> before (<code>8c42988</code>) and after (<code>5830bf1</code>) applying <code>readme-craft</code>.<br>No synthetic logo, real demo GIF in the hero, captioned 2×2 showcase grid, and collapsible architecture details.</sub>
 </p>
 
 ---
@@ -36,24 +36,24 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <img src="./assets/before-fold.webp" width="400" alt="Before clean-readme: text-only hero with bullet walls and exposed ASCII tree" /><br>
+      <img src="./assets/before-fold.webp" width="400" alt="Before readme-craft: text-only hero with bullet walls and exposed ASCII tree" /><br>
       <b>Before · Above the Fold</b><br>
       <sub>Wall of prose bullets and an ASCII directory tree occupy the entire first screen with zero visual proof.</sub>
     </td>
     <td width="50%" valign="top">
-      <img src="./assets/after-fold.webp" width="400" alt="After clean-readme: centered hero, 4 cohesive badges, live demo GIF, and caption" /><br>
+      <img src="./assets/after-fold.webp" width="400" alt="After readme-craft: centered hero, 4 cohesive badges, live demo GIF, and caption" /><br>
       <b>After · Visual-First Hero</b><br>
       <sub>Centered title, 4 restrained badges, single-line anchor nav, and a real demo GIF with caption — no synthetic logo.</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="./assets/before-body.webp" width="400" alt="Before clean-readme: repetitive text-only prerequisites, install blocks, and raw tables" /><br>
+      <img src="./assets/before-body.webp" width="400" alt="Before readme-craft: repetitive text-only prerequisites, install blocks, and raw tables" /><br>
       <b>Before · Dense Body Sections</b><br>
       <sub>Long text-only sections force visitors to read paragraphs before ever seeing what the project produces.</sub>
     </td>
     <td width="50%" valign="top">
-      <img src="./assets/after-showcase.webp" width="400" alt="After clean-readme: 2x2 captioned Showcase grid with matched aspect ratios" /><br>
+      <img src="./assets/after-showcase.webp" width="400" alt="After readme-craft: 2x2 captioned Showcase grid with matched aspect ratios" /><br>
       <b>After · Captioned 2×2 Showcase</b><br>
       <sub>Matched-aspect gallery demonstrates real outputs immediately below the hero, with internals folded into <code>&lt;details&gt;</code>.</sub>
     </td>
@@ -72,13 +72,13 @@ Works with any [Agent Skills](https://agentskills.io)-compatible AI agent. Optio
 
 ```sh
 # Install via Agent Skills CLI
-npx skills add gy5563/clean-readme
+npx skills add gy5563/readme-craft
 ```
 
 Then ask your agent inside any repository:
 
 ```text
-"Use clean-readme to refactor README.md into a visual-first GitHub landing page with real demos."
+"Use readme-craft to refactor README.md into a visual-first GitHub landing page with real demos."
 ```
 
 ## What It Does
@@ -105,17 +105,17 @@ This repository follows the open [Agent Skills](https://agentskills.io) format.
 
 | Agent | Install Command |
 | --- | --- |
-| **Skills CLI** | `npx skills add gy5563/clean-readme` |
-| **Claude Code** | `git clone https://github.com/gy5563/clean-readme.git $HOME/.claude/skills/clean-readme` |
-| **Codex** | `git clone https://github.com/gy5563/clean-readme.git $HOME/.agents/skills/clean-readme` |
-| **Generic / Local** | `git clone https://github.com/gy5563/clean-readme.git <your-skills-dir>/clean-readme` |
+| **Skills CLI** | `npx skills add gy5563/readme-craft` |
+| **Claude Code** | `git clone https://github.com/gy5563/readme-craft.git $HOME/.claude/skills/readme-craft` |
+| **Codex** | `git clone https://github.com/gy5563/readme-craft.git $HOME/.agents/skills/readme-craft` |
+| **Generic / Local** | `git clone https://github.com/gy5563/readme-craft.git <your-skills-dir>/readme-craft` |
 
 ## Prompts to Try
 
 ```text
-Use clean-readme to rewrite our README.md into a visual-first landing page and record a real demo GIF.
-Polish this Agent Skill's README with clean-readme: remove the synthetic icon, add a 2-column Showcase, and fold internals into <details>.
-Audit README.md with clean-readme against our latest commits, verify every command and asset path, and trim template bloat.
+Use readme-craft to rewrite our README.md into a visual-first landing page and record a real demo GIF.
+Polish this Agent Skill's README with readme-craft: remove the synthetic icon, add a 2-column Showcase, and fold internals into <details>.
+Audit README.md with readme-craft against our latest commits, verify every command and asset path, and trim template bloat.
 ```
 
 ## Architecture

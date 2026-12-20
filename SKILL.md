@@ -1,5 +1,5 @@
 ---
-name: clean-readme
+name: readme-craft
 description: Use when writing or polishing a README. Visual-first, crisp.
 version: 0.2.0
 author: Laalaasaur (gy5563), Hermes Agent
@@ -10,7 +10,7 @@ metadata:
     tags: [readme, docs, github, markdown, repository, gif, showcase]
 ---
 
-# Clean README
+# readme-craft
 
 Write or refactor repository `README.md` files into a visual-first, scannable GitHub landing page. Lead with real visual demonstrations (animated GIFs, screenshots, showcases, or before/after comparisons) so visitors understand what the project does in seconds — then back it up with concise install steps, compact tables, and progressive disclosure.
 
