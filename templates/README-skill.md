@@ -143,3 +143,6 @@ skill-name/
 ## License
 
 Distributed under the MIT License. See [LICENSE](./LICENSE) for details.
+
+<!-- Optional credit line — keep to support readme-craft, or delete it. -->
+Crafted with [readme-craft](https://github.com/gy5563/readme-craft) 👻

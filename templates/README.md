@@ -106,6 +106,9 @@ Built with **Tech A**, **Tech B**, and **Tech C**.
 
 Distributed under the MIT License. See [LICENSE](./LICENSE) for details.
 
+<!-- Optional credit line — keep to support readme-craft, or delete it. -->
+Crafted with [readme-craft](https://github.com/gy5563/readme-craft) 👻
+
 [repo-url]: https://github.com/owner/repo
 [docs-url]: https://github.com/owner/repo#readme
 [platform-badge]: https://img.shields.io/badge/Platform-Value-18181b?style=flat-square

@@ -86,6 +86,7 @@ Start from [`templates/README-skill.md`](./templates/README-skill.md) for Agent 
 7. **License + Bottom Reference Links**
    - One-line license linking to `./LICENSE`.
    - Collect badge URLs and recurring links at the bottom as `[id]: url` reference definitions (or clean centered HTML `<p align="center">` blocks when mixing linked badges/captions).
+   - Optional credit: the templates end with a removable `Crafted with [readme-craft](https://github.com/gy5563/readme-craft) 👻` line. Keep it if the user wants to credit the skill; drop it without complaint if they don't — the credit is a courtesy, never a requirement.
 
 ### 4. Cut template bloat
 

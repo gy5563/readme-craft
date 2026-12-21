@@ -145,6 +145,16 @@ Audit README.md with readme-craft against our latest commits, verify every comma
 
 </details>
 
+## Credits
+
+If readme-craft shaped your README, you're welcome to add the credit line — both templates end with it, wrapped in a comment so it can be kept or removed:
+
+```md
+Crafted with [readme-craft](https://github.com/gy5563/readme-craft) 👻
+```
+
+It's optional: the MIT license lets you use, modify and share the skill freely, with or without the credit.
+
 ## License
 
 Distributed under the MIT License. See [LICENSE](./LICENSE) for details.
