@@ -1,7 +1,7 @@
 ---
 name: readme-craft
 description: Use when writing or polishing a README. Visual-first, crisp.
-version: 0.2.0
+version: 0.3.0
 author: Laalaasaur (gy5563), Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
@@ -19,6 +19,7 @@ Write or refactor repository `README.md` files into a visual-first, scannable Gi
 - Creating, shortening, or visually polishing a project's `README.md`
 - Turning a text-heavy or dev-oriented README into a clear, demonstration-driven homepage
 - Writing READMEs for **Agent Skills**, **apps/UIs**, **CLI tools**, or **developer utilities**
+- Writing a GitHub **profile README** in the `<username>/<username>` repo (see Profile READMEs below)
 - Don't use for: exhaustive API reference manuals, multi-page docs sites, or internal runbooks
 
 ## Core Principles
@@ -86,7 +87,6 @@ Start from [`templates/README-skill.md`](./templates/README-skill.md) for Agent 
 7. **License + Bottom Reference Links**
    - One-line license linking to `./LICENSE`.
    - Collect badge URLs and recurring links at the bottom as `[id]: url` reference definitions (or clean centered HTML `<p align="center">` blocks when mixing linked badges/captions).
-   - Optional credit: the templates end with a removable `Crafted with [readme-craft](https://github.com/gy5563/readme-craft) 👻` line. Keep it if the user wants to credit the skill; drop it without complaint if they don't — the credit is a courtesy, never a requirement.
 
 ### 4. Cut template bloat
 
@@ -103,14 +103,30 @@ Do **not** include unless explicitly requested:
 
 Write `README.md`, then verify every item in the checklist below — including inspecting rendered images/GIFs.
 
+### Profile READMEs (`<username>/<username>`)
+
+**Gate — get the owner's design spec before building.** A personal profile README is a design piece, not a project README with different headings. This user is a designer and defines the layout, sections, tone and visual direction themselves. Before creating the `<user>/<user>` repo or writing any file, ask for (or wait for) their spec: layout, sections, tone, whether badges / screenshots / stack tables belong, avatar treatment. Never hand over a self-invented full layout as a finished draft — if they ask you to propose, give a short outline and wait for sign-off before building. The structure below is a fallback for when the owner has approved the direction, not a default to ship.
+
+GitHub only displays a profile README from a public repo named exactly `<username>/<username>` (e.g. `gy5563/gy5563`). Once the design direction is settled, start from [`templates/README-profile.md`](./templates/README-profile.md) and adapt:
+
+- Check whether the repo exists (`gh repo view <user>/<user>`). If not, `git init -b main` in a scratch folder with `README.md` + `assets/`, commit, then `gh repo create <user>/<user> --public --description "Profile README — ..." --source=. --remote=origin --push`.
+- Gather facts from canon — the user's portfolio data file, `gh api user`, and `gh repo list <user> --json name,description,primaryLanguage,homepageUrl,isFork,isArchived`. Link only repos that exist; never invent projects, metrics, or stacks.
+- Capture real screenshots of the live site for the hero and showcase: `cdp('Emulation.setDeviceMetricsOverride', width=1280, height=800, deviceScaleFactor=1, mobile=False)`, `cdp('Page.bringToFront')`, wait 2–3 s for entrance animations, then `capture_screenshot()`. Compress each PNG to WebP q88 (`ffmpeg -i page.png -c:v libwebp -quality 88 -compression_level 6 page.webp`) and commit under `assets/` — target ~60–90KB per image.
+- Copy every `capture_screenshot()` file into `assets/` **immediately after taking it**. The harness writes all screenshots to one shared path per browser, so capturing the next page before copying silently overwrites the previous one.
+- If a canvas-heavy site crashes the tab (`tab-crashed`), retry in a fresh named `browser_exec` session (`session="shots"`) and reload the route; a harness tab crash is not a site bug.
+- Fallback structure (only after the owner signs off on it): centered hero (avatar `width="96"` + `<h1>` + role + one-line tagline + 3 restrained flat-square badges + text nav) → one 840px hero screenshot with centered `<sub>` caption → `## What I do` bullets → `## Selected work` table (`Project | What it is | Stack`) → 2-col captioned `## Showcase` table → `## Toolbox` table (Front-end / AI workflows / Design / Platforms) → experience folded in `<details>` → centered contact footer. Skip Quick Start, Install and License — profile READMEs have none.
+- Verify after pushing: `gh repo view <user>/<user> --json visibility,defaultBranchRef` is PUBLIC on main, and every asset returns 200 from `https://raw.githubusercontent.com/<user>/<user>/main/assets/<file>`.
+
 ## Pitfalls
 
+- **Designing a personal profile README without a spec:** the owner treats their profile README as a personal design artifact and will reject and delete a layout they did not ask for. Ask for the design spec (or propose a short outline and get approval) before creating the `<user>/<user>` repo; deleting after the fact also needs an extra GitHub OAuth scope (see `github` skill, `references/repo-management.md`).
 - **Unnecessary logos on skills:** Adding a made-up icon to an Agent Skill or CLI makes it look generic and steals above-the-fold space from the actual demo visual. Skip the logo and let the title + demo GIF/screenshot own the hero.
 - **Uncaptioned images:** Raw screenshots without a prompt, command, or caption leave readers unsure what they are looking at. Always add a `<sub>` hero caption and `<b>` tile labels.
 - **Bloated or blurry GIFs:** Unoptimized GIFs quickly hit 20–50 MB and stall GitHub page loads, while naive conversion creates muddy dithering. Always use 2-pass `ffmpeg` palette generation, cap width at `800–960px` and `10–15 fps`, and keep files under `8 MB` (link an HD MP4 for longer walkthroughs).
 - **Broken Markdown inside HTML blocks:** GitHub requires a blank line after `<div align="center">` and `<summary>...</summary>`, and before `</div>` and `</details>`. Without blank lines, headings, tables, and fenced code blocks render as raw text.
 - **Broken or untracked media:** Never reference untracked, gitignored, or local absolute paths (`/Users/...`, `/home/...`). Every embedded asset must be committed to the repo (or hosted on a stable release URL).
 - **Mismatched grid aspect ratios:** Mixing tall portrait and wide landscape shots in the same 2-column row breaks visual rhythm. Crop or group matching orientations per row.
+- **Overwritten screenshots:** `capture_screenshot()` reuses one path per browser session; copy the file out before the next capture or you will silently replace the hero with a later page.
 
 ## Verification
 
@@ -122,3 +138,4 @@ Write `README.md`, then verify every item in the checklist below — including i
 - [ ] All install/CLI commands and flags match the actual repo files and manifests
 - [ ] License matches `LICENSE` and repo URL matches `git remote -v`
 - [ ] Blank lines surround all Markdown nested inside `<div>` and `<details>`
+- [ ] Profile READMEs: repo is `<user>/<user>` and public, every linked repo exists, and `raw.githubusercontent.com/<user>/<user>/main/assets/...` returns 200 for each image
