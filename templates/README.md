@@ -13,7 +13,9 @@ One or two crisp sentences explaining what it does and why it matters.
 [![Stack][stack-badge]][repo-url]
 [![Highlight][highlight-badge]][docs-url]
 [![License][license-badge]](./LICENSE)
-
+<!-- Opt-in: Product Hunt — only with a real launch URL
+[![Product Hunt](https://img.shields.io/badge/Product_Hunt-upvote_daily-DA552F?style=flat-square&logo=producthunt&logoColor=white)](https://www.producthunt.com/posts/your-post-slug)
+-->
 [Showcase](#showcase) · [Features](#features) · [Install](#install) · [Development](#development)
 
 <br />
@@ -101,6 +103,39 @@ Built with **Tech A**, **Tech B**, and **Tech C**.
 | `src/ui/` | User interface components |
 
 </details>
+
+<!-- Optional: Languages — keep only when the repo has ≥ 2 languages each at ≥ 10% share
+## Languages
+
+| Language | Share |
+| --- | --- |
+| TypeScript | 62.4% |
+| CSS | 21.8% |
+-->
+
+<!-- Optional: Star History — add only when the repo has ≥ 20 stars
+## Star History
+
+<a href="https://star-history.com/#owner/repo&Date">
+  <img src="https://api.star-history.com/svg?repos=owner/repo&type=Date" alt="Star history chart for owner/repo" width="600" />
+</a>
+-->
+
+<!-- Optional: Contributors — add only when ≥ 2 human contributors
+## Contributors
+
+<a href="https://github.com/owner/repo/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=owner/repo" alt="Contributors to owner/repo" />
+</a>
+-->
+
+<!-- Optional: Support — opt-in only, from user-supplied links
+## Support
+
+If this project saves you time, consider supporting its maintenance.
+
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub_Sponsors-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/owner)
+-->
 
 ## License
 

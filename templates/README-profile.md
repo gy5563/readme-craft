@@ -71,6 +71,12 @@
 
 </details>
 
+<!-- Optional: Support — opt-in only, from user-supplied links
+## Support
+
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub_Sponsors-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/{{login}})
+-->
+
 ---
 
 <div align="center">

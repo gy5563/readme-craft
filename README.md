@@ -88,6 +88,7 @@ Then ask your agent inside any repository:
 - **Built-in GIF &amp; showcase playbook** — [`references/visual-demos.md`](./references/visual-demos.md) provides 2-pass `ffmpeg` palette commands (`palettegen` + `paletteuse`), sizing targets (`800–840px`, `< 8–10 MB`), and payoff-hold guidelines.
 - **Purpose-built templates** — Ships separate starting points for Agent Skills ([`templates/README-skill.md`](./templates/README-skill.md)) and Apps/CLIs/Libraries ([`templates/README.md`](./templates/README.md)).
 - **Subtracts template bloat** — Cuts `(back to top)` spam, speculative roadmaps, and boilerplate Fork/PR sections while folding deep architecture and troubleshooting into `<details>` blocks.
+- **Evidence-gated community blocks** — Adds `Languages` (≥ 2 significant languages), `Star History` (≥ 20 stars) and `Contributors` (≥ 2 humans) only when the repo data earns them; `Product Hunt` and `Support` badges only from user-supplied URLs, with the rules in [`references/community-blocks.md`](./references/community-blocks.md).
 
 ## Visual Format Guide
 
@@ -128,7 +129,10 @@ Audit README.md with readme-craft against our latest commits, verify every comma
 | [`SKILL.md`](./SKILL.md) | 5-step README audit, visual strategy, structure rules, pitfalls, and verification gates |
 | [`templates/README-skill.md`](./templates/README-skill.md) | No-logo starter template for Agent Skills (Hero GIF/visual, Showcase or Before/After, multi-agent install, Prompts) |
 | [`templates/README.md`](./templates/README.md) | General starter template for apps, CLIs, and developer libraries |
+| [`templates/README-profile.md`](./templates/README-profile.md) | Fallback starter for personal profile READMEs (`<user>/<user>`), used only after the owner approves a design spec |
 | [`references/visual-demos.md`](./references/visual-demos.md) | Format decision matrix, real capture tips, and 2-pass `ffmpeg` GIF recipes |
+| [`references/community-blocks.md`](./references/community-blocks.md) | Auto vs opt-in detection gates, `gh api` commands, and badge / chart snippets for Languages, Contributors, Star History, Product Hunt and Support |
+| [`scripts/check-community-blocks.sh`](./scripts/check-community-blocks.sh) | Structural checks for the community-block rules, templates and links |
 | [`assets/`](./assets) | Live GitHub before/after captures (`before.png`, `after.png`), matched WebP comparison tiles, and `demo.gif` |
 
 </details>
@@ -142,6 +146,7 @@ Audit README.md with readme-craft against our latest commits, verify every comma
 - Demo GIFs come from real runs, use 2-pass palettes, pause on the payoff frame, and stay under `8–10 MB`
 - Every relative image, GIF, and doc link exists on disk with zero local machine paths or secret leaks
 - All install commands, CLI flags, and license links match actual repository files
+- Community blocks pass their gates: Languages only with ≥ 2 significant languages, Contributors only with ≥ 2 humans, Star History only at ≥ 20 stars, Product Hunt / Support only from user-supplied URLs
 
 </details>
 

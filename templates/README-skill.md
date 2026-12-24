@@ -10,6 +10,9 @@
   <a href="#install"><img src="https://img.shields.io/badge/Runtime-Node_%E2%89%A5_22-18181b?style=flat-square" alt="Node 22 or later"></a>
   <a href="#showcase"><img src="https://img.shields.io/badge/Output-Highlight-16a34a?style=flat-square" alt="Output highlight"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-18181b?style=flat-square" alt="MIT license"></a>
+  <!-- Opt-in: Product Hunt — only with a real launch URL
+  <a href="https://www.producthunt.com/posts/your-post-slug"><img src="https://img.shields.io/badge/Product_Hunt-upvote_daily-DA552F?style=flat-square&logo=producthunt&logoColor=white" alt="Product Hunt"></a>
+  -->
 </p>
 
 <p align="center">
@@ -139,6 +142,30 @@ skill-name/
 - **Common issue 2:** Concise fix or environment flag.
 
 </details>
+
+<!-- Optional: Star History — add only when the repo has ≥ 20 stars
+## Star History
+
+<a href="https://star-history.com/#owner/repo&Date">
+  <img src="https://api.star-history.com/svg?repos=owner/repo&type=Date" alt="Star history chart for owner/repo" width="600" />
+</a>
+-->
+
+<!-- Optional: Contributors — add only when ≥ 2 human contributors
+## Contributors
+
+<a href="https://github.com/owner/repo/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=owner/repo" alt="Contributors to owner/repo" />
+</a>
+-->
+
+<!-- Optional: Support — opt-in only, from user-supplied links
+## Support
+
+If this project saves you time, consider supporting its maintenance.
+
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-GitHub_Sponsors-ea4aaa?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/owner)
+-->
 
 ## License
 
