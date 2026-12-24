@@ -1,13 +1,13 @@
 ---
 name: readme-craft
 description: Use when writing or polishing a README. Visual-first, crisp.
-version: 0.3.0
+version: 0.4.0
 author: Laalaasaur (gy5563), Hermes Agent
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: [readme, docs, github, markdown, repository, gif, showcase]
+    tags: [readme, docs, github, markdown, repository, gif, showcase, community]
 ---
 
 # readme-craft
@@ -44,7 +44,16 @@ Gather real facts before writing so every claim, command, and asset path is veri
 - Check image dimensions with `file <paths>` so hero and grid widths match real assets.
 - Classify the repo type: **Agent Skill** (`templates/README-skill.md`) vs. **App / CLI / Library** (`templates/README.md`).
 
-**Done when:** repo type, URL, license, exact install/run commands, recent features, and existing visual assets are confirmed.
+#### Community-block audit (auto vs opt-in)
+
+Run the detection commands in [`references/community-blocks.md`](./references/community-blocks.md) while auditing. Classify the six trust blocks:
+
+- **Auto blocks** (evidence-gated, add when the gate passes): **Languages** (code repo with ≥ 2 languages at ≥ 10% share), **Contributors** (≥ 2 human contributors, public repo), **Star History** (≥ 20 stars).
+- **Opt-in blocks** (never guess; need a user-supplied link or explicit yes): **Product Hunt** (launch URL → badge in the hero badge row), **Sponsors** + **Support me** (merged into one `## Support` section), plus a separate `## Sponsors` only for a sponsor wall image. If `.github/FUNDING.yml` exists, read it and ask once — do not add silently.
+
+Ask one compact question for missing opt-in inputs ("Product Hunt launch URL or support links? Paste them or say skip."). If the user does not answer, ship the auto blocks, skip the opt-in ones, and list the missing links in the summary.
+
+**Done when:** repo type, URL, license, exact install/run commands, recent features, existing visual assets, and the community-block audit (auto vs opt-in) are confirmed.
 
 ### 2. Plan the visual demonstration strategy
 
@@ -87,6 +96,12 @@ Start from [`templates/README-skill.md`](./templates/README-skill.md) for Agent 
 7. **License + Bottom Reference Links**
    - One-line license linking to `./LICENSE`.
    - Collect badge URLs and recurring links at the bottom as `[id]: url` reference definitions (or clean centered HTML `<p align="center">` blocks when mixing linked badges/captions).
+8. **Community & support blocks** *(only the ones that pass their gate — see [`references/community-blocks.md`](./references/community-blocks.md))*
+   - `## Languages` — Markdown table of GitHub linguist shares (≥ 2 languages at ≥ 10%) placed after Features / How It Works; omit for single-language and docs-only repos.
+   - `## Star History` — `api.star-history.com` SVG, only when the repo has ≥ 20 stars.
+   - `## Contributors` — `contrib.rocks/image?repo=owner/repo`, only when ≥ 2 human contributors on a public repo.
+   - `## Support` — opt-in only; one sentence + badges for the links the user actually provided (GitHub Sponsors, Ko-fi, Buy Me a Coffee, …). Product Hunt is a single badge in the hero badge row, not a section.
+   - Bottom order: Star History → Contributors → Support → License. Never duplicate Sponsor links in the hero and in `## Support`.
 
 ### 4. Cut template bloat
 
@@ -98,6 +113,7 @@ Do **not** include unless explicitly requested:
 - Generic `Contributing` Fork/PR boilerplate on personal repos
 - Filler `Acknowledgments` or `Contact` placeholders
 - Long prose sections that repeat what the Hero GIF or Showcase already shows
+- Community blocks that fail their gate (a Languages table with one language, a Star History chart for a 5-star repo, a Contributors wall with only the author, any Sponsor / support / Product Hunt badge the user did not confirm)
 
 ### 5. Write and verify
 
@@ -127,6 +143,9 @@ GitHub only displays a profile README from a public repo named exactly `<usernam
 - **Broken or untracked media:** Never reference untracked, gitignored, or local absolute paths (`/Users/...`, `/home/...`). Every embedded asset must be committed to the repo (or hosted on a stable release URL).
 - **Mismatched grid aspect ratios:** Mixing tall portrait and wide landscape shots in the same 2-column row breaks visual rhythm. Crop or group matching orientations per row.
 - **Overwritten screenshots:** `capture_screenshot()` reuses one path per browser session; copy the file out before the next capture or you will silently replace the hero with a later page.
+- **Fake or empty social proof:** never add Star History to a repo under 20 stars, never add Contributors with only the author, and never invent a Product Hunt launch URL or a Ko-fi / PayPal link. These blocks are promises about the repo — verify them with `gh api` first.
+- **Bot contributors:** the contributors API includes bots (`dependabot[bot]`, `github-actions[bot]`); always filter `type != "Bot"` and `[bot]` logins before deciding a repo has ≥ 2 human contributors.
+- **Duplicated support sections:** Sponsors and Support me are one `## Support` section; a separate `## Sponsors` only exists for a sponsor wall image. Delete any old `Support me` footer or hero support badge when adding the section.
 
 ## Verification
 
@@ -139,3 +158,6 @@ GitHub only displays a profile README from a public repo named exactly `<usernam
 - [ ] License matches `LICENSE` and repo URL matches `git remote -v`
 - [ ] Blank lines surround all Markdown nested inside `<div>` and `<details>`
 - [ ] Profile READMEs: repo is `<user>/<user>` and public, every linked repo exists, and `raw.githubusercontent.com/<user>/<user>/main/assets/...` returns 200 for each image
+- [ ] Auto community blocks: Languages only when ≥ 2 languages at ≥ 10%; Contributors only for ≥ 2 humans on a public repo; Star History only at ≥ 20 stars
+- [ ] Opt-in community blocks: Product Hunt / Support badges exist only from a user-supplied URL or confirmed FUNDING.yml; Product Hunt is a hero-row badge, not a section; Sponsors + Support me are a single `## Support` section with no duplicate badges
+- [ ] Community blocks appear in the order Star History → Contributors → Support → License
