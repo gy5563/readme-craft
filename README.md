@@ -6,6 +6,10 @@
 </p>
 
 <p align="center">
+  <b>English</b> · <a href="./README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
   <a href="#install"><img src="https://img.shields.io/badge/Agent_Skills-open_standard-18181b?style=flat-square" alt="Agent Skills open standard"></a>
   <a href="#architecture"><img src="https://img.shields.io/badge/Templates-Skill_%C2%B7_App_%C2%B7_CLI-18181b?style=flat-square" alt="Templates for Skill, App, and CLI"></a>
   <a href="#before--after"><img src="https://img.shields.io/badge/Visuals-GIFs_%26_Showcases-16a34a?style=flat-square" alt="Visuals: GIFs and Showcases"></a>
